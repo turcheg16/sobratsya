@@ -1,0 +1,115 @@
+name: Проверки и публикация
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Тесты и сборка
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "24"
+      - uses: pnpm/action-setup@v6.1.1
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - name: Сохранить отчёт при сбое
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: preview-playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Добавить идентификатор опубликованной версии
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: printf '%s\n' "$GITHUB_SHA" > dist/revision.txt
+      - name: Подготовить сборку для GitHub Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: dist
+
+  deploy:
+    name: Публикация
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Опубликовать на GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1
+
+  smoke:
+    name: Смок-тест опубликованного приложения
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      SMOKE_URL: ${{ needs.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "24"
+      - uses: pnpm/action-setup@v6.1.1
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Дождаться новой версии по публичному адресу
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${SMOKE_URL:?GitHub Pages не вернул адрес приложения}"
+          revision_url="${SMOKE_URL%/}/revision.txt?commit=${GITHUB_SHA}"
+          for attempt in {1..20}; do
+            actual_revision="$(curl --fail --silent --max-time 5 "$revision_url" || true)"
+            if [ "$actual_revision" = "$GITHUB_SHA" ]; then
+              exit 0
+            fi
+            sleep 4
+          done
+          echo "GitHub Pages не отдал версию $GITHUB_SHA за отведённое время" >&2
+          exit 1
+      - run: pnpm test:smoke
+      - name: Сохранить отчёт при сбое
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: published-playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
