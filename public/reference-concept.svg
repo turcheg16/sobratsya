@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000">
+  <rect width="1440" height="1000" fill="#f6f5ef"/>
+  <g font-family="Arial, sans-serif" fill="#293125">
+    <rect x="120" y="43" width="42" height="42" rx="13" fill="#475a3d"/>
+    <g fill="none" stroke="#fffefb" stroke-width="2"><rect x="132" y="56" width="18" height="22" rx="4"/><path d="M137 56v-5h8v5m-8 6v9m8-9v9"/></g>
+    <text x="175" y="74" font-size="28" font-weight="700">собраться<tspan fill="#b56c48">.</tspan></text>
+    <text x="1090" y="68" font-size="12" fill="#74796c">В дорогу со спокойной головой</text>
+    <path d="M120 108h1200" stroke="#e4e5dc"/>
+    <text x="120" y="163" font-size="10" letter-spacing="2" fill="#74796c">МОЯ ПОЕЗДКА</text>
+    <text x="120" y="216" font-size="42" font-weight="600">Выходные в Петербурге</text>
+    <text x="120" y="248" font-size="14" fill="#74796c">Санкт-Петербург</text>
+    <rect x="120" y="290" width="850" height="516" rx="14" fill="#fffefb" stroke="#e4e5dc"/>
+    <text x="150" y="333" font-size="20" font-weight="600">Список вещей</text>
+    <rect x="150" y="358" width="500" height="46" rx="8" fill="#fafaf6" stroke="#e4e5dc"/>
+    <text x="170" y="387" font-size="13" fill="#8b8f82">+ Что взять с собой?</text>
+    <rect x="662" y="358" width="140" height="46" rx="8" fill="#fafaf6" stroke="#e4e5dc"/>
+    <text x="684" y="387" font-size="12" fill="#74796c">Категория</text>
+    <rect x="814" y="358" width="126" height="46" rx="8" fill="#475a3d"/>
+    <text x="840" y="387" font-size="12" fill="#fffefb">Добавить +</text>
+    <path d="M120 427h850" stroke="#e4e5dc"/>
+    <text x="150" y="461" font-size="10" letter-spacing="1.5" fill="#74796c">НУЖНО СОБРАТЬ</text>
+    <g fill="none" stroke="#c9cebe" stroke-width="1.5"><rect x="151" y="489" width="19" height="19" rx="5"/><rect x="151" y="551" width="19" height="19" rx="5"/><rect x="151" y="613" width="19" height="19" rx="5"/></g>
+    <text x="186" y="504" font-size="14">Паспорт</text><text x="186" y="566" font-size="14">Зарядка</text><text x="186" y="628" font-size="14">Тёплый свитер</text>
+    <g fill="#74796c" font-size="11"><text x="808" y="504">Документы</text><text x="808" y="566">Техника</text><text x="808" y="628">Одежда</text></g>
+    <g stroke="#eeeee7"><path d="M150 529h790M150 591h790M150 653h790"/></g>
+    <text x="150" y="689" font-size="10" letter-spacing="1.5" fill="#74796c">УЖЕ В ЧЕМОДАНЕ</text>
+    <rect x="151" y="711" width="19" height="19" rx="5" fill="#475a3d"/><path d="m156 720 4 4 6-8" stroke="#fffefb" stroke-width="2" fill="none"/>
+    <text x="186" y="727" font-size="14" fill="#8b9081" text-decoration="line-through">Зубная щётка</text>
+    <path d="M120 764h850" stroke="#e4e5dc"/><text x="150" y="790" font-size="10" fill="#74796c">Каждый отмеченный пункт приближает поездку</text>
+    <rect x="1000" y="290" width="320" height="431" rx="14" fill="#e9eddf" stroke="#e0e4d5"/>
+    <text x="1025" y="325" font-size="10" letter-spacing="2" fill="#6b785d">ТВОЙ ЧЕМОДАН</text>
+    <circle cx="1160" cy="438" r="83" fill="#dfe5d4"/>
+    <g transform="rotate(-9 1160 435)"><path d="M1145 378v-19h30v19" fill="none" stroke="#54654b" stroke-width="5"/><rect x="1106" y="376" width="107" height="140" rx="20" fill="#99a889"/><path d="M1130 393v105m30-105v105m30-105v105" stroke="#7f9370" stroke-width="5" stroke-linecap="round"/><rect x="1170" y="407" width="34" height="36" rx="3" fill="#faf7e9"/><path d="m1174 436 10-20 16 20Z" fill="#ba704f"/><circle cx="1136" cy="476" r="17" fill="#eacb80"/><path d="m1128 476 6 6 11-12" stroke="#695e36" stroke-width="2" fill="none"/></g>
+    <text x="1025" y="574" font-size="44" fill="#475a3d">25<tspan font-size="25">%</tspan></text><text x="1240" y="571" font-size="11" fill="#748265">Собрано</text>
+    <rect x="1025" y="590" width="270" height="5" rx="2.5" fill="#d4ddc7"/><rect x="1025" y="590" width="67.5" height="5" rx="2.5" fill="#475a3d"/>
+    <text x="1025" y="619" font-size="11" fill="#748265">Собрано 1 из 4 вещей</text>
+    <path d="M1000 644h320" stroke="#c6d0b9" stroke-dasharray="5 5"/>
+    <text x="1025" y="678" font-size="11" fill="#748265">До поездки 3 дня</text><text x="1025" y="699" font-size="12" fill="#475a3d">14 ноября 2026</text>
+    <text x="1008" y="761" font-size="12" font-weight="600">По категориям</text><g font-size="12" fill="#74796c"><text x="1008" y="795">Документы</text><text x="1270" y="795">0 / 1</text><text x="1008" y="829">Одежда</text><text x="1270" y="829">0 / 1</text><text x="1008" y="863">Техника</text><text x="1270" y="863">0 / 1</text></g>
+    <path d="M120 929h1200" stroke="#e4e5dc"/><text x="120" y="959" font-size="11" fill="#949989">собраться. и поехать</text><text x="1090" y="959" font-size="10" fill="#949989">Список хранится в этом браузере</text>
+  </g>
+</svg>
