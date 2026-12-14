@@ -60,6 +60,26 @@ test("отклоняет дубликат и восстанавливает уд
   await expect(packed.getByText("Документы", { exact: true })).toBeVisible();
 });
 
+test("повторное добавление вещи закрывает отмену её прежнего удаления", async ({ page }) => {
+  await createTrip(page);
+  await addItem(page, "Паспорт", "Документы");
+  await page.getByRole("checkbox", { name: "Отметить собранным: Паспорт" }).click();
+  await page.getByRole("button", { name: "Удалить: Паспорт" }).click();
+  const undo = page.getByRole("button", { name: "Отменить", exact: true });
+
+  await addItem(page, "Зарядка", "Техника");
+  await expect(undo).toBeVisible();
+  await addItem(page, "  ПАСПОРТ  ", "Другое");
+  await expect(undo).toBeHidden();
+
+  await page.getByRole("button", { name: "Удалить: ПАСПОРТ" }).click();
+  await undo.click();
+  const remaining = page.getByRole("region", { name: "Нужно собрать" });
+  const passport = remaining.getByRole("listitem").filter({ hasText: "ПАСПОРТ" });
+  await expect(passport.getByText("Другое", { exact: true })).toBeVisible();
+  await expect(passport.getByRole("checkbox")).not.toBeChecked();
+});
+
 test("выход из учебного профиля сохраняет поездку, в новом контексте список пуст", async ({ page, browser }) => {
   await createTrip(page);
   await addItem(page, "Зарядка", "Техника");

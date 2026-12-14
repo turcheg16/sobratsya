@@ -3,7 +3,7 @@ import { ArrowRight, Backpack, CalendarDays, Check, CheckCheck, CircleAlert, Com
 import { Button, Checkbox, Progress } from "./components/ui.jsx";
 import Suitcase from "./components/Suitcase.jsx";
 import AccountControl from "./components/AccountControl.jsx";
-import { CATEGORIES, STORAGE_KEY, cleanText, departureLabel, displayDate, makeId, plural, readSnapshot, summarize, validateItem, validateTrip } from "./lib/model.js";
+import { CATEGORIES, STORAGE_KEY, cleanText, departureLabel, displayDate, makeId, normalizeName, plural, readSnapshot, summarize, validateItem, validateTrip } from "./lib/model.js";
 
 const categoryIcons = { documents: Ticket, clothes: Shirt, tech: Usb, care: Waves, other: Backpack };
 
@@ -211,9 +211,12 @@ export default function App() {
   }
 
   function addItem(item) {
-    const success = commit({ ...snapshot, items: [...snapshot.items, item] });
-    if (success) setAnnouncement(`Добавлено: ${item.name}.`);
-    return success;
+    if (!commit({ ...snapshot, items: [...snapshot.items, item] })) return false;
+    if (deleted && normalizeName(deleted.item.name) === normalizeName(item.name)) {
+      setDeleted(null);
+    }
+    setAnnouncement(`Добавлено: ${item.name}.`);
+    return true;
   }
 
   function toggleItem(id, packed) {
@@ -234,8 +237,9 @@ export default function App() {
 
   function undoDelete() {
     if (!deleted) return;
-    if (validateItem(deleted.item.name, deleted.item.category, snapshot.items)) {
-      setSaveError("Вещь с таким названием уже есть в списке. Удали повтор, чтобы отменить предыдущее удаление.");
+    const problem = validateItem(deleted.item.name, deleted.item.category, snapshot.items);
+    if (problem) {
+      setSaveError(problem);
       return;
     }
     const items = [...snapshot.items];
