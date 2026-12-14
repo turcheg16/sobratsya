@@ -3,12 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@11.25.0",
   "engines": { "node": ">=22.12.0" },
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1 --port 5173 --strictPort",
-    "standalone": "node scripts/bundle-standalone.mjs"
+    "standalone": "node scripts/bundle-standalone.mjs",
+    "test": "node --test tests/model.test.js",
+    "test:e2e": "playwright test",
+    "test:smoke": "playwright test --grep @smoke"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.3.0",
@@ -21,6 +25,7 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.0",
     "@vitejs/plugin-react": "^4.7.0",
     "vite": "^7.0.0"
   }
